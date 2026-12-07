@@ -1,0 +1,7 @@
+spring:
+  flyway:
+    placeholders:
+      customers: 20000
+      orders: 200000
+cases:
+  pagination-offset: 150000

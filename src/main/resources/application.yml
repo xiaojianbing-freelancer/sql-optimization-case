@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: sql-optimization-case
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shop}
+    username: ${DB_USER:shop}
+    password: ${DB_PASSWORD:shop}
+  flyway:
+    placeholders:
+      # First start seeds the data (about 30-60 s for 2M orders). Lower these for a quicker try.
+      customers: ${SEED_CUSTOMERS:200000}
+      orders: ${SEED_ORDERS:2000000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
